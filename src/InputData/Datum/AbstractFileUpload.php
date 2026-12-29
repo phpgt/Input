@@ -4,11 +4,9 @@ namespace GT\Input\InputData\Datum;
 use GT\Http\Stream;
 use GT\Input\UploadedFileMoveException;
 use GT\Input\UploadedFileSecurityException;
-use InvalidArgumentException;
 use Psr\Http\Message\StreamInterface;
 use Psr\Http\Message\UploadedFileInterface;
 use SplFileInfo;
-use TypeError;
 
 abstract class AbstractFileUpload extends InputDatum implements UploadedFileInterface {
 	protected string $originalFileName;
