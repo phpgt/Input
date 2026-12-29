@@ -3,7 +3,7 @@ namespace GT\Input\InputData\Datum;
 
 use GT\Input\UploadedFileMoveException;
 
-class FailedFileUpload extends FileUpload {
+class FailedFileUpload extends AbstractFileUpload {
 	protected int $errorCode;
 
 	public function __construct(

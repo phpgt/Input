@@ -5,7 +5,7 @@ use DateTime;
 use DateTimeInterface;
 use Exception;
 use GT\Input\InputData\CombinedInputData;
-use GT\Input\InputData\Datum\FileUpload;
+use GT\Input\InputData\Datum\AbstractFileUpload;
 use GT\Input\InputData\Datum\InputDatum;
 use GT\Input\InputData\Datum\MultipleInputDatum;
 use GT\Input\InputData\FileUploadInputData;
@@ -69,11 +69,11 @@ trait InputValueGetter {
 	}
 
 
-	public function getFile(string $key):?FileUpload {
+	public function getFile(string $key):?AbstractFileUpload {
 		/** @var FileUploadInputData|InputDatum[] $params */
 		$params = $this->fileUploadParameters ?? $this->parameters;
 
-		/** @var MultipleInputDatum|FileUpload|null $file */
+		/** @var MultipleInputDatum|AbstractFileUpload|null $file */
 		$file = $params[$key] ?? null;
 
 		if(is_null($file)) {
@@ -95,7 +95,7 @@ trait InputValueGetter {
 		}
 	}
 
-	/** @return array<FileUpload> */
+	/** @return array<AbstractFileUpload> */
 	public function getMultipleFile(string $key):array {
 		$multipleFileUpload = $this->get($key);
 		if(!$multipleFileUpload instanceof MultipleInputDatum) {
@@ -108,7 +108,7 @@ trait InputValueGetter {
 
 		$array = [];
 
-		/** @var FileUpload $file */
+		/** @var AbstractFileUpload $file */
 		foreach($multipleFileUpload as $file) {
 			$name = $file->getClientFilename();
 			$array[$name] = $file;
