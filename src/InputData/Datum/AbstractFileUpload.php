@@ -8,7 +8,8 @@ use Psr\Http\Message\StreamInterface;
 use Psr\Http\Message\UploadedFileInterface;
 use SplFileInfo;
 
-abstract class AbstractFileUpload extends InputDatum implements UploadedFileInterface {
+abstract class AbstractFileUpload extends InputDatum
+implements UploadedFileInterface {
 	protected string $originalFileName;
 	protected string $mimeType;
 	protected int $fileSize;
