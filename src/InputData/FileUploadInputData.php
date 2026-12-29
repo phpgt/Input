@@ -1,6 +1,7 @@
 <?php
 namespace GT\Input\InputData;
 
+use GT\Input\InputData\Datum\AbstractFileUpload;
 use GT\Input\InputData\Datum\FailedFileUpload;
 use GT\Input\InputData\Datum\FileUpload;
 
@@ -44,7 +45,7 @@ class FileUploadInputData extends InputData {
 
 	/**
 	 * @param array<string, array<string, array<string>>> $files
-	 * @return array<string, array<FileUpload>>
+	 * @return array<string, array<AbstractFileUpload>>
 	 */
 	protected function createData(array $files):array {
 		$datumList = [];

@@ -1,12 +1,20 @@
 <?php
 namespace GT\Input\Test\InputData\Datum;
 
+use GT\Input\InputData\Datum\AbstractFileUpload;
 use GT\Input\InputData\Datum\FailedFileUpload;
+use GT\Input\InputData\Datum\FileUpload;
 use GT\Input\UploadedFileMoveException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class FailedFileUploadTest extends TestCase {
+	public function testFailedFileUpload_isNotAFileUpload():void {
+		$sut = new FailedFileUpload("photo.jpg", "", 0, "", UPLOAD_ERR_NO_FILE);
+		self::assertInstanceOf(AbstractFileUpload::class, $sut);
+		self::assertNotInstanceOf(FileUpload::class, $sut);
+	}
+
 	#[DataProvider("uploadErrors")]
 	public function testMoveTo_reportsTheUploadFailure(int $error, string $message):void {
 		$sut = new FailedFileUpload("photo.jpg", "", 0, "", $error);
